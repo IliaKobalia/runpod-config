@@ -1,5 +1,12 @@
 FROM runpod/worker-comfyui:5.10.0-base
 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ffmpeg git \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN git clone --depth 1 https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git /comfyui/custom_nodes/ComfyUI-VideoHelperSuite \
+    && pip install --no-cache-dir -r /comfyui/custom_nodes/ComfyUI-VideoHelperSuite/requirements.txt
+
 RUN mkdir -p /comfyui/models/unet \
              /comfyui/models/vae \
              /comfyui/models/clip

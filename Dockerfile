@@ -1,4 +1,4 @@
-FROM runpod/worker-comfyui:5.11.0-base
+FROM runpod/worker-comfyui:5.10.0-base
 
 RUN mkdir -p /comfyui/models/unet \
              /comfyui/models/vae \
